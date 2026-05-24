@@ -1,61 +1,24 @@
-const { Sequelize } = require("sequelize");
-const logger = require("../utils/logger"); // 👈 use safe logger (recommended)
+// ======================================================
+// SUPABASE DATABASE CONNECTION
+// ======================================================
 
-// =========================
-// LOAD ENV VARIABLE
-// =========================
-const DB_URL = process.env.SUPABASE_DB_URL;
+require("dotenv").config();
 
-// =========================
-// SAFETY CHECK
-// =========================
-if (!DB_URL) {
-  throw new Error(
-    "❌ SUPABASE_DB_URL is missing in .env file"
-  );
+const { createClient } = require("@supabase/supabase-js");
+
+// Check required environment variables
+if (!process.env.SUPABASE_URL) {
+  throw new Error("❌ SUPABASE_URL is missing in .env file");
 }
 
-// =========================
-// SEQUELIZE CONNECTION
-// =========================
-const sequelize = new Sequelize(DB_URL, {
-  dialect: "postgres",
+if (!process.env.SUPABASE_ANON_KEY) {
+  throw new Error("❌ SUPABASE_ANON_KEY is missing in .env file");
+}
 
-  dialectOptions: {
-    ssl: {
-      require: true,
-      rejectUnauthorized: false
-    }
-  },
+// Create Supabase client
+const supabase = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_ANON_KEY
+);
 
-  logging: false // ❌ disables SQL logs in production
-});
-
-// =========================
-// CONNECT FUNCTION
-// =========================
-const connectDB = async () => {
-  try {
-    await sequelize.authenticate();
-
-    // ✅ production-safe log
-    if (process.env.NODE_ENV !== "production") {
-      logger.success("Supabase PostgreSQL Connected 🚀");
-    }
-
-  } catch (error) {
-    // ❌ safe error logging (no console.log)
-    logger.error(`DB Connection Error: ${error.message}`);
-
-    // optional: stop server in critical failure
-    process.exit(1);
-  }
-};
-
-// =========================
-// EXPORT
-// =========================
-module.exports = {
-  sequelize,
-  connectDB
-};
+module.exports = supabase;

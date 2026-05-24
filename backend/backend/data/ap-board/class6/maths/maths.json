@@ -1,0 +1,19 @@
+[
+  {
+    "chapter": 1,
+    "title": "Knowing Our Numbers",
+    "topics": [
+      "Large numbers",
+      "Place value",
+      "Comparison of numbers"
+    ]
+  },
+  {
+    "chapter": 2,
+    "title": "Whole Numbers",
+    "topics": [
+      "Number line",
+      "Properties of numbers"
+    ]
+  }
+]

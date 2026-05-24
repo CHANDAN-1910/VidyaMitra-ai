@@ -1,23 +1,43 @@
-import React from "react";
+import React, { useEffect } from "react";
 import ReactDOM from "react-dom/client";
 
 import App from "./App";
-
 import "./index.css";
 
+import { ThemeProvider }
+  from "./context/ThemeContext";
+
+// ✅ OFFLINE NETWORK DETECTION
 import {
-  ThemeProvider
-} from "./context/ThemeContext";
+  initNetworkStatusListener
+} from "./utils/networkStatus";
 
-ReactDOM.createRoot(
-  document.getElementById("root")
-).render(
+function Root() {
 
-  <React.StrictMode>
+  useEffect(() => {
 
-    <ThemeProvider>
-      <App />
-    </ThemeProvider>
+    initNetworkStatusListener();
 
-  </React.StrictMode>
-);
+  }, []);
+
+  return (
+
+    <React.StrictMode>
+
+      <ThemeProvider>
+
+        <App />
+
+      </ThemeProvider>
+
+    </React.StrictMode>
+
+  );
+}
+
+const root =
+  ReactDOM.createRoot(
+    document.getElementById("root")
+  );
+
+root.render(<Root />);

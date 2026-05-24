@@ -1,0 +1,46 @@
+[
+  {
+    "chapter": 1,
+    "title": "Knowing Our Numbers",
+
+    "topics": [
+      "Introduction",
+      "Comparing Numbers",
+      "Large Numbers",
+      "Place Value"
+    ],
+
+    "difficulty": "easy",
+
+    "estimatedTime": 120,
+
+    "quizCount": 10,
+
+    "languageSupport": [
+      "english",
+      "telugu"
+    ]
+  },
+
+  {
+    "chapter": 2,
+    "title": "Whole Numbers",
+
+    "topics": [
+      "Natural Numbers",
+      "Whole Numbers",
+      "Number Line"
+    ],
+
+    "difficulty": "easy",
+
+    "estimatedTime": 90,
+
+    "quizCount": 8,
+
+    "languageSupport": [
+      "english",
+      "telugu"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "question":
+      "What is the place value of 5 in 543?",
+
+    "options": [
+      "5",
+      "50",
+      "500",
+      "5000"
+    ],
+
+    "answer": "500"
+  }
+]

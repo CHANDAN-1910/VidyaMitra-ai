@@ -5,16 +5,15 @@ import React, {
   useEffect
 } from "react";
 
-const ThemeContext =
-  createContext();
+// Create Context
+const ThemeContext = createContext();
 
-export const ThemeProvider =
-({ children }) => {
+// Provider Component
+export function ThemeProvider({ children }) {
 
-  const [darkMode, setDarkMode] =
-    useState(true);
+  const [darkMode, setDarkMode] = useState(true);
 
-  // Load saved theme
+  // Load saved theme on first render
   useEffect(() => {
 
     const savedTheme =
@@ -22,25 +21,37 @@ export const ThemeProvider =
 
     if (savedTheme === "light") {
       setDarkMode(false);
+    } else {
+      setDarkMode(true);
     }
 
   }, []);
 
-  // Save theme
+  // Apply theme to document + save in localStorage
   useEffect(() => {
 
-    document.body.className =
-      darkMode ? "dark" : "light";
+    const root = document.documentElement;
 
-    localStorage.setItem(
-      "theme",
-      darkMode ? "dark" : "light"
-    );
+    if (darkMode) {
+
+      root.classList.add("dark");
+      root.classList.remove("light");
+
+      localStorage.setItem("theme", "dark");
+
+    } else {
+
+      root.classList.add("light");
+      root.classList.remove("dark");
+
+      localStorage.setItem("theme", "light");
+    }
 
   }, [darkMode]);
 
+  // Toggle function
   const toggleTheme = () => {
-    setDarkMode(!darkMode);
+    setDarkMode((prev) => !prev);
   };
 
   return (
@@ -53,7 +64,9 @@ export const ThemeProvider =
       {children}
     </ThemeContext.Provider>
   );
-};
+}
 
-export const useTheme = () =>
-  useContext(ThemeContext);
+// Custom Hook
+export function useTheme() {
+  return useContext(ThemeContext);
+}

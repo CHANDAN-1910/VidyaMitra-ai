@@ -1,0 +1,7 @@
+
+node_modules
+.env
+^X Exit
+
+docker build -t vidyamitra-backend .
+

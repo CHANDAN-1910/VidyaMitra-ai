@@ -1,0 +1,20 @@
+[
+  {
+    "class": 6,
+    "subject": "maths",
+    "chapters": [
+      "Knowing Our Numbers",
+      "Whole Numbers",
+      "Playing with Numbers"
+    ]
+  },
+  {
+    "class": 7,
+    "subject": "science",
+    "chapters": [
+      "Nutrition in Plants",
+      "Heat",
+      "Acids and Bases"
+    ]
+  }
+]

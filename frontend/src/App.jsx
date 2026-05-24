@@ -1,187 +1,401 @@
-import React from "react";
+// 📁 frontend/src/App.jsx
+
+import React, { Suspense } from "react";
+
 import {
   BrowserRouter as Router,
   Routes,
-  Route
+  Route,
+  Navigate,
 } from "react-router-dom";
 
-// =======================
-// PAGES IMPORTS
-// =======================
-import Dashboard from "./pages/Dashboard";
-import Chat from "./pages/Chat";
+// ======================================================
+// GLOBAL STYLES
+// ======================================================
+import "./styles/global.css";
 
-import Login from "./pages/Login";
-import Register from "./pages/Register";
+// ======================================================
+// COMPONENTS
+// ======================================================
+import Loader from "./components/Loader";
+import Navbar from "./components/Navbar";
 
-import Notes from "./pages/Notes";
-import Quiz from "./pages/Quiz";
-
-import PDFExplain from "./pages/PDFExplain";
-import Flashcards from "./pages/Flashcards";
-import Timetable from "./pages/Timetable";
-
-import HomeworkChecker from "./pages/HomeworkChecker";
-import ResumeAnalyzer from "./pages/ResumeAnalyzer";
-import ImageSolver from "./pages/ImageSolver";
-
-import Progress from "./pages/Progress";
-import Admin from "./pages/Admin";
-import Analytics from "./pages/Analytics";
-
-// =======================
-// AUTH PROTECTION
-// =======================
+// ======================================================
+// PROTECTED ROUTE
+// ======================================================
 import ProtectedRoute from "./utils/ProtectedRoute";
 
+// ======================================================
+// LAZY LOADED PAGES
+// ======================================================
+
+// AUTH
+const Login = React.lazy(() =>
+  import("./pages/Login")
+);
+
+const Register = React.lazy(() =>
+  import("./pages/Register")
+);
+
+// MAIN PAGES
+const Home = React.lazy(() =>
+  import("./pages/Home")
+);
+
+const Dashboard = React.lazy(() =>
+  import("./pages/Dashboard")
+);
+
+// AI FEATURES
+const Chat = React.lazy(() =>
+  import("./pages/Chat")
+);
+
+const Tutor = React.lazy(() =>
+  import("./pages/Tutor")
+);
+
+const Notes = React.lazy(() =>
+  import("./pages/Notes")
+);
+
+const Quiz = React.lazy(() =>
+  import("./pages/Quiz")
+);
+
+const PDFExplain = React.lazy(() =>
+  import("./pages/PDFExplain")
+);
+
+const Flashcards = React.lazy(() =>
+  import("./pages/Flashcards")
+);
+
+const Timetable = React.lazy(() =>
+  import("./pages/Timetable")
+);
+
+const HomeworkChecker = React.lazy(() =>
+  import("./pages/HomeworkChecker")
+);
+
+const ResumeAnalyzer = React.lazy(() =>
+  import("./pages/ResumeAnalyzer")
+);
+
+const ImageSolver = React.lazy(() =>
+  import("./pages/ImageSolver")
+);
+
+// EDUCATION
+const Subjects = React.lazy(() =>
+  import("./pages/Subjects")
+);
+
+const Chapters = React.lazy(() =>
+  import("./pages/Chapters")
+);
+
+const Progress = React.lazy(() =>
+  import("./pages/Progress")
+);
+
+// SUBSCRIPTION
+const Subscription = React.lazy(() =>
+  import("./pages/Subscription")
+);
+
+// TEACHER
+const TeacherDashboard = React.lazy(() =>
+  import("./pages/TeacherDashboard")
+);
+
+// ADMIN
+const Admin = React.lazy(() =>
+  import("./pages/Admin")
+);
+
+const Analytics = React.lazy(() =>
+  import("./pages/Analytics")
+);
+
+const AdminAnalytics = React.lazy(() =>
+  import("./pages/AdminAnalytics")
+);
+
+// SEARCH
+const SearchPage = React.lazy(() =>
+  import("./pages/SearchPage")
+);
+
+// ======================================================
+// APP COMPONENT
+// ======================================================
 export default function App() {
+
   return (
-    <Router>
 
-      <Routes>
+    <div className="min-h-screen bg-black text-white">
 
-        {/* =======================
-            AUTH ROUTES
-        ======================= */}
+      <Router>
 
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+        {/* ======================================================
+            GLOBAL NAVBAR
+        ====================================================== */}
+        <Navbar />
 
-        <Route
-          path="/register"
-          element={<Register />}
-        />
+        {/* ======================================================
+            PAGE LOADER
+        ====================================================== */}
+        <Suspense fallback={<Loader />}>
 
-        {/* =======================
-            PROTECTED MAIN APP
-        ======================= */}
+          <Routes>
 
-        <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
+            {/* ======================================================
+                PUBLIC ROUTES
+            ====================================================== */}
 
-        <Route
-          path="/chat"
-          element={
-            <ProtectedRoute>
-              <Chat />
-            </ProtectedRoute>
-          }
-        />
+            {/* HOME */}
+            <Route
+              path="/"
+              element={<Home />}
+            />
 
-        <Route
-          path="/notes"
-          element={
-            <ProtectedRoute>
-              <Notes />
-            </ProtectedRoute>
-          }
-        />
+            {/* LOGIN */}
+            <Route
+              path="/login"
+              element={<Login />}
+            />
 
-        <Route
-          path="/quiz"
-          element={
-            <ProtectedRoute>
-              <Quiz />
-            </ProtectedRoute>
-          }
-        />
+            {/* REGISTER */}
+            <Route
+              path="/register"
+              element={<Register />}
+            />
 
-        <Route
-          path="/pdf"
-          element={
-            <ProtectedRoute>
-              <PDFExplain />
-            </ProtectedRoute>
-          }
-        />
+            {/* ======================================================
+                PROTECTED ROUTES
+            ====================================================== */}
 
-        <Route
-          path="/flashcards"
-          element={
-            <ProtectedRoute>
-              <Flashcards />
-            </ProtectedRoute>
-          }
-        />
+            {/* DASHBOARD */}
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              }
+            />
 
-        <Route
-          path="/timetable"
-          element={
-            <ProtectedRoute>
-              <Timetable />
-            </ProtectedRoute>
-          }
-        />
+            {/* CHAT */}
+            <Route
+              path="/chat"
+              element={
+                <ProtectedRoute>
+                  <Chat />
+                </ProtectedRoute>
+              }
+            />
 
-        <Route
-          path="/homework"
-          element={
-            <ProtectedRoute>
-              <HomeworkChecker />
-            </ProtectedRoute>
-          }
-        />
+            {/* AI TUTOR */}
+            <Route
+              path="/tutor"
+              element={
+                <ProtectedRoute>
+                  <Tutor />
+                </ProtectedRoute>
+              }
+            />
 
-        <Route
-          path="/resume"
-          element={
-            <ProtectedRoute>
-              <ResumeAnalyzer />
-            </ProtectedRoute>
-          }
-        />
+            {/* NOTES */}
+            <Route
+              path="/notes"
+              element={
+                <ProtectedRoute>
+                  <Notes />
+                </ProtectedRoute>
+              }
+            />
 
-        <Route
-          path="/image-solver"
-          element={
-            <ProtectedRoute>
-              <ImageSolver />
-            </ProtectedRoute>
-          }
-        />
+            {/* QUIZ */}
+            <Route
+              path="/quiz"
+              element={
+                <ProtectedRoute>
+                  <Quiz />
+                </ProtectedRoute>
+              }
+            />
 
-        <Route
-          path="/progress"
-          element={
-            <ProtectedRoute>
-              <Progress />
-            </ProtectedRoute>
-          }
-        />
+            {/* PDF EXPLAINER */}
+            <Route
+              path="/pdf"
+              element={
+                <ProtectedRoute>
+                  <PDFExplain />
+                </ProtectedRoute>
+              }
+            />
 
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute>
-              <Admin />
-            </ProtectedRoute>
-          }
-        />
+            {/* FLASHCARDS */}
+            <Route
+              path="/flashcards"
+              element={
+                <ProtectedRoute>
+                  <Flashcards />
+                </ProtectedRoute>
+              }
+            />
 
-        {/* =======================
-            📊 STEP 40.10 FIX HERE
-            ANALYTICS ROUTE
-        ======================= */}
+            {/* TIMETABLE */}
+            <Route
+              path="/timetable"
+              element={
+                <ProtectedRoute>
+                  <Timetable />
+                </ProtectedRoute>
+              }
+            />
 
-        <Route
-          path="/analytics"
-          element={
-            <ProtectedRoute>
-              <Analytics />
-            </ProtectedRoute>
-          }
-        />
+            {/* HOMEWORK CHECKER */}
+            <Route
+              path="/homework"
+              element={
+                <ProtectedRoute>
+                  <HomeworkChecker />
+                </ProtectedRoute>
+              }
+            />
 
-      </Routes>
+            {/* RESUME ANALYZER */}
+            <Route
+              path="/resume"
+              element={
+                <ProtectedRoute>
+                  <ResumeAnalyzer />
+                </ProtectedRoute>
+              }
+            />
 
-    </Router>
+            {/* IMAGE SOLVER */}
+            <Route
+              path="/image-solver"
+              element={
+                <ProtectedRoute>
+                  <ImageSolver />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* SUBJECTS */}
+            <Route
+              path="/subjects"
+              element={
+                <ProtectedRoute>
+                  <Subjects />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* CHAPTERS */}
+            <Route
+              path="/chapters"
+              element={
+                <ProtectedRoute>
+                  <Chapters />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* PROGRESS */}
+            <Route
+              path="/progress"
+              element={
+                <ProtectedRoute>
+                  <Progress />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* SUBSCRIPTION */}
+            <Route
+              path="/subscription"
+              element={
+                <ProtectedRoute>
+                  <Subscription />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* TEACHER DASHBOARD */}
+            <Route
+              path="/teacher-dashboard"
+              element={
+                <ProtectedRoute>
+                  <TeacherDashboard />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* ADMIN */}
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute>
+                  <Admin />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* ANALYTICS */}
+            <Route
+              path="/analytics"
+              element={
+                <ProtectedRoute>
+                  <Analytics />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* ADMIN ANALYTICS */}
+            <Route
+              path="/admin-analytics"
+              element={
+                <ProtectedRoute>
+                  <AdminAnalytics />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* SEARCH */}
+            <Route
+              path="/search"
+              element={
+                <ProtectedRoute>
+                  <SearchPage />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* ======================================================
+                404 ROUTE
+            ====================================================== */}
+            <Route
+              path="*"
+              element={
+                <Navigate to="/" replace />
+              }
+            />
+
+          </Routes>
+
+        </Suspense>
+
+      </Router>
+
+    </div>
+
   );
+
 }

@@ -1,10 +1,16 @@
+// 📁 frontend/src/pages/Progress.jsx
+
 import React from "react";
 
 import "../styles/chat.css";
 
 export default function Progress() {
 
+  // ======================================================
+  // STUDENT STATS
+  // ======================================================
   const stats = [
+
     {
       label: "Chats Completed",
       value: 128
@@ -24,16 +30,62 @@ export default function Progress() {
       label: "Homework Checked",
       value: 19
     }
+
+  ];
+
+  // ======================================================
+  // SUBJECT PROGRESS DATA
+  // ======================================================
+  const subjects = [
+
+    {
+      name: "Mathematics",
+      emoji: "📘",
+      progress: 82
+    },
+
+    {
+      name: "Physics",
+      emoji: "⚛",
+      progress: 65
+    },
+
+    {
+      name: "Programming",
+      emoji: "💻",
+      progress: 91
+    },
+
+    {
+      name: "Science",
+      emoji: "🧪",
+      progress: 74
+    },
+
+    {
+      name: "English",
+      emoji: "📖",
+      progress: 88
+    }
+
   ];
 
   return (
+
     <div className="dashboard">
 
+      {/* ======================================================
+          PAGE TITLE
+      ====================================================== */}
       <h1 className="dashboard-title">
+
         📊 Student Progress Tracker
+
       </h1>
 
-      {/* STATS */}
+      {/* ======================================================
+          STATS SECTION
+      ====================================================== */}
       <div className="stats-grid">
 
         {stats.map((item, index) => (
@@ -42,65 +94,70 @@ export default function Progress() {
             key={index}
             className="stat-card"
           >
+
             <div className="stat-number">
+
               {item.value}
+
             </div>
 
             <div className="stat-label">
+
               {item.label}
+
             </div>
+
           </div>
 
         ))}
 
       </div>
 
-      {/* SUBJECT PROGRESS */}
-      <div className="progress-box">
+      {/* ======================================================
+          SUBJECT PROGRESS SECTION
+      ====================================================== */}
+      <div className="subjects-progress">
 
-        <h2>📘 Mathematics</h2>
+        {subjects.map((subject, index) => (
 
-        <div className="progress-bar">
           <div
-            className="progress-fill"
-            style={{ width: "82%" }}
-          ></div>
-        </div>
+            key={index}
+            className="progress-box"
+          >
 
-        <p>82% Course Understanding</p>
+            <h2>
 
-      </div>
+              {subject.emoji} {subject.name}
 
-      <div className="progress-box">
+            </h2>
 
-        <h2>⚛ Physics</h2>
+            {/* PROGRESS BAR */}
+            <div className="progress-bar">
 
-        <div className="progress-bar">
-          <div
-            className="progress-fill"
-            style={{ width: "65%" }}
-          ></div>
-        </div>
+              <div
+                className="progress-fill"
+                style={{
+                  width: `${subject.progress}%`
+                }}
+              ></div>
 
-        <p>65% Course Understanding</p>
+            </div>
 
-      </div>
+            <p>
 
-      <div className="progress-box">
+              {subject.progress}%
+              Course Understanding
 
-        <h2>💻 Programming</h2>
+            </p>
 
-        <div className="progress-bar">
-          <div
-            className="progress-fill"
-            style={{ width: "91%" }}
-          ></div>
-        </div>
+          </div>
 
-        <p>91% Course Understanding</p>
+        ))}
 
       </div>
 
     </div>
+
   );
+
 }

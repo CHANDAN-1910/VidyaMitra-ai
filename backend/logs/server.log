@@ -1,0 +1,27 @@
+
+========================================
+TIME: 2026-05-23T15:16:15.393Z
+METHOD: POST
+URL: /api/investor/metrics
+IP: 127.0.0.1
+USER-AGENT: PostmanRuntime/7.54.0
+========================================
+
+
+========================================
+TIME: 2026-05-23T15:17:39.669Z
+METHOD: POST
+URL: /api/investor/metrics
+IP: 127.0.0.1
+USER-AGENT: PostmanRuntime/7.54.0
+========================================
+
+
+========================================
+TIME: 2026-05-23T15:32:01.174Z
+METHOD: POST
+URL: /api/investor/revenue
+IP: 127.0.0.1
+USER-AGENT: PostmanRuntime/7.54.0
+========================================
+
